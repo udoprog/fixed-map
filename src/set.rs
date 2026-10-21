@@ -1064,6 +1064,107 @@ where
     }
 }
 
+#[cfg(feature = "musli02")]
+impl<M, T> musli_core02::Encode<M> for Set<T>
+where
+    T: Key + musli_core02::Encode<M>,
+{
+    type Encode = Self;
+
+    #[inline]
+    fn encode<E>(&self, encoder: E) -> Result<(), E::Error>
+    where
+        E: musli_core02::Encoder<Mode = M>,
+    {
+        use musli_core02::en::SequenceEncoder as _;
+
+        encoder.encode_sequence_fn(self.len(), |seq| {
+            for v in self {
+                seq.push(v)?;
+            }
+
+            Ok(())
+        })
+    }
+
+    #[inline]
+    fn as_encode(&self) -> &Self::Encode {
+        self
+    }
+}
+
+#[cfg(feature = "musli02")]
+impl<'de, M, A, T> musli_core02::Decode<'de, M, A> for Set<T>
+where
+    A: musli_core02::Allocator,
+    T: Key + musli_core02::Decode<'de, M, A>,
+{
+    #[inline]
+    fn decode<D>(decoder: D) -> Result<Self, D::Error>
+    where
+        D: musli_core02::Decoder<'de, Mode = M, Allocator = A>,
+    {
+        use musli_core02::de::{Decoder as _, SequenceDecoder as _};
+
+        decoder.decode_sequence(|seq| {
+            let mut set = Set::new();
+
+            while let Some(value) = seq.try_decode_next()? {
+                set.insert(value.decode()?);
+            }
+
+            Ok(set)
+        })
+    }
+}
+
+// SAFETY: `Set<T>` is `#[repr(transparent)]` over `T::SetStorage`, which
+// `TransparentRawStorage` guarantees is `#[repr(transparent)]` over its raw
+// value with every bit pattern valid, so `Set<T>` has the layout and validity
+// of that value and can forward to its `ZeroCopy` implementation.
+#[cfg(feature = "musli-zerocopy01")]
+unsafe impl<T> musli_zerocopy01::ZeroCopy for Set<T>
+where
+    T: Key,
+    T::SetStorage: crate::raw::TransparentRawStorage,
+    <T::SetStorage as RawStorage>::Value: musli_zerocopy01::ZeroCopy,
+{
+    const ANY_BITS: bool =
+        <<T::SetStorage as RawStorage>::Value as musli_zerocopy01::ZeroCopy>::ANY_BITS;
+    const PADDED: bool =
+        <<T::SetStorage as RawStorage>::Value as musli_zerocopy01::ZeroCopy>::PADDED;
+    const CAN_SWAP_BYTES: bool =
+        <<T::SetStorage as RawStorage>::Value as musli_zerocopy01::ZeroCopy>::CAN_SWAP_BYTES;
+
+    #[inline]
+    unsafe fn pad(padder: &mut musli_zerocopy01::buf::Padder<'_, Self>) {
+        unsafe {
+            <<T::SetStorage as RawStorage>::Value as musli_zerocopy01::ZeroCopy>::pad(
+                padder.transparent(),
+            );
+        }
+    }
+
+    #[inline]
+    unsafe fn validate(
+        validator: &mut musli_zerocopy01::buf::Validator<'_, Self>,
+    ) -> Result<(), musli_zerocopy01::Error> {
+        unsafe {
+            <<T::SetStorage as RawStorage>::Value as musli_zerocopy01::ZeroCopy>::validate(
+                validator.transparent(),
+            )
+        }
+    }
+
+    #[inline]
+    fn swap_bytes<E>(self) -> Self
+    where
+        E: musli_zerocopy01::ByteOrder,
+    {
+        Set::from_raw(musli_zerocopy01::ZeroCopy::swap_bytes::<E>(self.as_raw()))
+    }
+}
+
 impl<T, const N: usize> From<[T; N]> for Set<T>
 where
     T: Key,

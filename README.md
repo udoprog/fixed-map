@@ -71,6 +71,15 @@ The following features are available:
 * `entry` - Enables an [`entry`] API similar to that found on [`HashMap`].
 * `serde` - Causes [`Map`] and [`Set`] to implement [`Serialize`] and
   [`Deserialize`] if it's implemented by the key and value.
+* `musli02` - Causes [`Map`] and [`Set`] to implement `Encode` and `Decode`
+  from [`musli`] 0.2 if it's implemented by the key and value. A map is
+  encoded as a map and a set as a sequence, including `#[key(bitset)]` sets.
+* `musli-zerocopy01` - Causes [`Set`] to implement `ZeroCopy` from
+  [`musli-zerocopy`] 0.1 when the key uses `#[key(bitset)]`, with the same
+  layout as its raw value.
+
+The `musli02` and `musli-zerocopy01` features need Rust 1.85, the minimum
+supported version of those crates.
 
 <br>
 
@@ -267,6 +276,8 @@ ls target/release/examples/
 
 [`Copy`]: https://doc.rust-lang.org/std/marker/trait.Copy.html
 [`Deserialize`]: https://docs.rs/serde/1/serde/trait.Deserialize.html
+[`musli`]: https://docs.rs/musli/0.2
+[`musli-zerocopy`]: https://docs.rs/musli-zerocopy/0.1
 [`hashbrown`]: https://github.com/Amanieu/hashbrown
 [`Key` derive]: https://docs.rs/fixed-map/latest/fixed_map/derive.Key.html
 [`Key`]: https://docs.rs/fixed-map/latest/fixed_map/derive.Key.html

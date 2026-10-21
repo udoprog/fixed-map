@@ -1446,3 +1446,63 @@ where
         deserializer.deserialize_map(MapVisitor(core::marker::PhantomData))
     }
 }
+
+#[cfg(feature = "musli02")]
+impl<M, K, V> musli_core02::Encode<M> for Map<K, V>
+where
+    K: Key + musli_core02::Encode<M>,
+    V: musli_core02::Encode<M>,
+{
+    type Encode = Self;
+
+    #[inline]
+    fn encode<E>(&self, encoder: E) -> Result<(), E::Error>
+    where
+        E: musli_core02::Encoder<Mode = M>,
+    {
+        use musli_core02::en::{Encoder as _, EntryEncoder as _, MapEncoder as _};
+
+        encoder.encode_map_fn(self.len(), |map| {
+            for (k, v) in self {
+                map.encode_entry_fn(|entry| {
+                    entry.encode_key()?.encode(k)?;
+                    entry.encode_value()?.encode(v)?;
+                    Ok(())
+                })?;
+            }
+
+            Ok(())
+        })
+    }
+
+    #[inline]
+    fn as_encode(&self) -> &Self::Encode {
+        self
+    }
+}
+
+#[cfg(feature = "musli02")]
+impl<'de, M, A, K, V> musli_core02::Decode<'de, M, A> for Map<K, V>
+where
+    A: musli_core02::Allocator,
+    K: Key + musli_core02::Decode<'de, M, A>,
+    V: musli_core02::Decode<'de, M, A>,
+{
+    #[inline]
+    fn decode<D>(decoder: D) -> Result<Self, D::Error>
+    where
+        D: musli_core02::Decoder<'de, Mode = M, Allocator = A>,
+    {
+        use musli_core02::de::MapDecoder as _;
+
+        decoder.decode_map(|access| {
+            let mut map = Map::new();
+
+            while let Some((key, value)) = access.entry()? {
+                map.insert(key, value);
+            }
+
+            Ok(map)
+        })
+    }
+}

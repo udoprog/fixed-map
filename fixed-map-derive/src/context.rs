@@ -83,6 +83,7 @@ toks! {
         map_storage_t = [crate::map::MapStorage],
         set_storage_t = [crate::set::SetStorage],
         raw_storage_t = [crate::raw::RawStorage],
+        transparent_raw_storage_t = [crate::raw::TransparentRawStorage],
         vacant_entry_t = [crate::map::VacantEntry],
     }
 }

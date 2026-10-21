@@ -20,3 +20,20 @@ pub trait RawStorage: Sized {
     /// Build storage from raw storage.
     fn from_raw(raw: Self::Value) -> Self;
 }
+
+/// Raw storage which is laid out exactly like its [`RawStorage::Value`].
+///
+/// This is implemented for [`SetStorage`] when the `#[key(bitset)]` attribute
+/// is present, and lets [`Set`] implement layout-dependent traits like
+/// `ZeroCopy` from `musli-zerocopy`.
+///
+/// # Safety
+///
+/// The implementor must be `#[repr(transparent)]` over a single field of type
+/// [`RawStorage::Value`], every bit pattern of that value must be a valid
+/// instance of the storage, and [`RawStorage::as_raw`] and
+/// [`RawStorage::from_raw`] must copy that field unchanged.
+///
+/// [`SetStorage`]: crate::set::SetStorage
+/// [`Set`]: crate::Set
+pub unsafe trait TransparentRawStorage: RawStorage {}

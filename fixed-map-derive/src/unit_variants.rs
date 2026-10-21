@@ -400,6 +400,7 @@ fn impl_bitset(cx: &Ctxt<'_>, en: &DataEnum, set_storage: &Ident) -> Result<Toke
     let partial_ord_t = cx.toks.partial_ord_t();
     let set_storage_t = cx.toks.set_storage_t();
     let raw_storage_t = cx.toks.raw_storage_t();
+    let transparent_raw_storage_t = cx.toks.transparent_raw_storage_t();
 
     let variants = en.variants.iter().map(|v| &v.ident).collect::<Vec<_>>();
 
@@ -527,6 +528,12 @@ fn impl_bitset(cx: &Ctxt<'_>, en: &DataEnum, set_storage: &Ident) -> Result<Toke
                 #set_storage { data }
             }
         }
+
+        // SAFETY: The storage is `#[repr(transparent)]` over `data: #ty` and
+        // the raw conversions copy it unchanged. `from_raw` accepts any `#ty`,
+        // and bits without a variant are never read as one.
+        #[automatically_derived]
+        unsafe impl #transparent_raw_storage_t for #set_storage {}
     })
 }
 
