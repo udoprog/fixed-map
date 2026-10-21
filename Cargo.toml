@@ -3,7 +3,7 @@ name = "fixed-map"
 version = "0.9.5"
 authors = ["John-John Tedro <udoprog@tedro.se>", "Peter Jaszkowiak <p.jaszkow@gmail.com>"]
 edition = "2021"
-rust-version = "1.72"
+rust-version = "1.85"
 description = "A fixed map where storage layout is calculated by a procedural macro."
 documentation = "https://docs.rs/fixed-map"
 readme = "README.md"
@@ -24,14 +24,14 @@ musli-zerocopy01 = ["dep:musli-zerocopy01"]
 
 [dependencies]
 fixed-map-derive = { version = "=0.9.5", path = "fixed-map-derive" }
-hashbrown = { version = "0.13.2", optional = true }
-serde = { version = "1.0.145", optional = true, default-features = false }
+hashbrown = { version = "0.17.1", optional = true }
+serde = { package = "serde_core", version = "1.0.220", optional = true, default-features = false }
 musli-core02 = { package = "musli-core", version = "0.2.0", default-features = false, optional = true }
 musli-zerocopy01 = { package = "musli-zerocopy", version = "0.1", default-features = false, optional = true }
 
 [dev-dependencies]
-criterion = "0.4.0"
-hashbrown = "0.13.2"
+criterion = "0.8.2"
+hashbrown = "0.17.1"
 musli = { version = "0.2.0", features = ["storage"] }
 musli-zerocopy01 = { package = "musli-zerocopy", version = "0.1" }
 

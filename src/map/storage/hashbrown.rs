@@ -3,7 +3,7 @@ use core::iter;
 
 use crate::map::{Entry, MapStorage, OccupiedEntry, VacantEntry};
 
-type S = ::hashbrown::hash_map::DefaultHashBuilder;
+type S = ::hashbrown::DefaultHashBuilder;
 type Occupied<'a, K, V> = ::hashbrown::hash_map::OccupiedEntry<'a, K, V, S>;
 type Vacant<'a, K, V> = ::hashbrown::hash_map::VacantEntry<'a, K, V, S>;
 type HashMapEntry<'a, K, V> = ::hashbrown::hash_map::Entry<'a, K, V, S>;
