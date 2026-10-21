@@ -1,13 +1,12 @@
 [package]
 name = "fixed-map"
-version = "0.9.5"
+version = "0.9.6"
 authors = ["John-John Tedro <udoprog@tedro.se>", "Peter Jaszkowiak <p.jaszkow@gmail.com>"]
 edition = "2021"
 rust-version = "1.85"
 description = "A fixed map where storage layout is calculated by a procedural macro."
 documentation = "https://docs.rs/fixed-map"
 readme = "README.md"
-homepage = "https://github.com/udoprog/fixed-map"
 repository = "https://github.com/udoprog/fixed-map"
 license = "MIT OR Apache-2.0"
 keywords = ["container", "data-structure", "map", "no_std"]
@@ -23,7 +22,7 @@ musli02 = ["dep:musli-core02"]
 musli-zerocopy01 = ["dep:musli-zerocopy01"]
 
 [dependencies]
-fixed-map-derive = { version = "=0.9.5", path = "fixed-map-derive" }
+fixed-map-derive = { version = "=0.9.6", path = "fixed-map-derive" }
 hashbrown = { version = "0.17.1", optional = true }
 serde = { package = "serde_core", version = "1.0.220", optional = true, default-features = false }
 musli-core02 = { package = "musli-core", version = "0.2.0", default-features = false, optional = true }

@@ -1,6 +1,6 @@
 [package]
 name = "fixed-map-derive"
-version = "0.9.5"
+version = "0.9.6"
 authors = ["John-John Tedro <udoprog@tedro.se>"]
 edition = "2018"
 rust-version = "1.85"
@@ -11,7 +11,6 @@ This crate contains the procedural macros.
 """
 documentation = "https://docs.rs/fixed-map"
 readme = "README.md"
-homepage = "https://github.com/udoprog/fixed-map"
 repository = "https://github.com/udoprog/fixed-map"
 license = "MIT OR Apache-2.0"
 keywords = ["container", "data-structure", "map", "no_std"]
