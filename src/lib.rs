@@ -277,19 +277,19 @@
 //! ls target/release/examples/
 //! ```
 //!
-//! [`Copy`]: https://doc.rust-lang.org/std/marker/trait.Copy.html
+//! [`Copy`]: Copy
 //! [`Deserialize`]: https://docs.rs/serde/1/serde/trait.Deserialize.html
 //! [`musli`]: https://docs.rs/musli/0.2
 //! [`musli-zerocopy`]: https://docs.rs/musli-zerocopy/0.1
 //! [`hashbrown`]: https://github.com/Amanieu/hashbrown
-//! [`Key` derive]: https://docs.rs/fixed-map/latest/fixed_map/derive.Key.html
-//! [`Key`]: https://docs.rs/fixed-map/latest/fixed_map/derive.Key.html
+//! [`Key` derive]: derive@Key
+//! [`Key`]: Key
 //! [`Map`]: Map
 //! [`entry`]: Map::entry
 //! [`HashMap`]: https://doc.rust-lang.org/stable/std/collections/hash_map/struct.HashMap.html#method.entry
 //! [`Serialize`]: https://docs.rs/serde/1/serde/trait.Serialize.html
 //! [`Set`]: Set
-//! [`Storage`]: https://docs.rs/fixed-map/latest/fixed_map/map/trait.MapStorage.html
+//! [`Storage`]: map::MapStorage
 //! [documentation]: https://docs.rs/fixed-map
 
 #![no_std]
