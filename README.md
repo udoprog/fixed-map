@@ -19,7 +19,7 @@ Add `fixed-map` to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-fixed-map = "0.9.6"
+fixed-map = "0.9.7"
 ```
 
 Anything used as a key in either a [`Map`] or a [`Set`] needs to implement
@@ -281,10 +281,10 @@ ls target/release/examples/
 [`hashbrown`]: https://github.com/Amanieu/hashbrown
 [`Key` derive]: https://docs.rs/fixed-map/latest/fixed_map/derive.Key.html
 [`Key`]: https://docs.rs/fixed-map/latest/fixed_map/trait.Key.html
-[`Map`]: https://docs.rs/fixed-map/latest/fixed_map/map/struct.Map.html
-[`entry`]: https://docs.rs/fixed-map/latest/fixed_map/map/struct.Map.html#method.entry
+[`Map`]: https://docs.rs/fixed-map/latest/fixed_map/struct.Map.html
+[`entry`]: https://docs.rs/fixed-map/latest/fixed_map/struct.Map.html#method.entry
 [`HashMap`]: https://doc.rust-lang.org/stable/std/collections/hash_map/struct.HashMap.html#method.entry
 [`Serialize`]: https://docs.rs/serde/1/serde/trait.Serialize.html
-[`Set`]: https://docs.rs/fixed-map/latest/fixed_map/set/struct.Set.html
+[`Set`]: https://docs.rs/fixed-map/latest/fixed_map/struct.Set.html
 [`Storage`]: https://docs.rs/fixed-map/latest/fixed_map/map/trait.MapStorage.html
 [documentation]: https://docs.rs/fixed-map
