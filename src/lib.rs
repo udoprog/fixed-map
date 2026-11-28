@@ -284,12 +284,12 @@
 //! [`hashbrown`]: https://github.com/Amanieu/hashbrown
 //! [`Key` derive]: https://docs.rs/fixed-map/latest/fixed_map/derive.Key.html
 //! [`Key`]: https://docs.rs/fixed-map/latest/fixed_map/derive.Key.html
-//! [`Map`]: https://docs.rs/fixed-map/latest/fixed_map/map/struct.Map.html
-//! [`entry`]: https://docs.rs/fixed-map/latest/fixed_map/map/struct.Map.html#method.entry
+//! [`Map`]: Map
+//! [`entry`]: Map::entry
 //! [`HashMap`]: https://doc.rust-lang.org/stable/std/collections/hash_map/struct.HashMap.html#method.entry
 //! [`Serialize`]: https://docs.rs/serde/1/serde/trait.Serialize.html
-//! [`Set`]: https://docs.rs/fixed-map/latest/fixed_map/set/struct.Set.html
-//! [`Storage`]: https://docs.rs/fixed-map/latest/fixed_map/storage/trait.Storage.html
+//! [`Set`]: Set
+//! [`Storage`]: https://docs.rs/fixed-map/latest/fixed_map/map/trait.MapStorage.html
 //! [documentation]: https://docs.rs/fixed-map
 
 #![no_std]
