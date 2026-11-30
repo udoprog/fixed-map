@@ -274,7 +274,7 @@ You should be able to find the assembler generated in the target folder:
 ls target/release/examples/
 ```
 
-[`Copy`]: https://doc.rust-lang.org/std/marker/trait.Copy.html
+[`Copy`]: https://doc.rust-lang.org/core/marker/trait.Copy.html
 [`Deserialize`]: https://docs.rs/serde/1/serde/trait.Deserialize.html
 [`musli`]: https://docs.rs/musli/0.2
 [`musli-zerocopy`]: https://docs.rs/musli-zerocopy/0.1
